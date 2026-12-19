@@ -18,10 +18,10 @@ vim.api.nvim_set_keymap("n", ";", ":", { noremap = true })
 -- 2. mise x python@neovim -- pip install pynvim
 -- 3. RES=$(mise where python@neovim)
 -- 4. fill in "$RES/bin/python" below
-vim.g.python3_host_prog = vim.fn.expand "~/.local/share/mise/installs/python/3.14.5/bin/python"
+vim.g.python3_host_prog = vim.fn.expand "~/.local/share/mise/installs/python/3.15.3/bin/python"
 
 -- 1. mise tool-alias set node neovim <version>
 -- 2. mise x node@neovim -- npm i -g neovim
 -- 3. RES=$(mise where node@neovim)
 -- 4. fill in "$RES/bin/neovim-node-host" below
-vim.g.node_host_prog = vim.fn.expand "~/.local/share/mise/installs/node/24.15.0/bin/neovim-node-host"
+vim.g.node_host_prog = vim.fn.expand "~/.local/share/mise/installs/node/26.15.1/bin/neovim-node-host"

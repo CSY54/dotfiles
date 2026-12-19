@@ -35,7 +35,7 @@ bindkey -e
 #SPROMPT='zsh: correct %F{red}%R%f to %F{green}%r%f [nyae]? '
 
 # Remove path separator from WORDCHARS.
-WORDCHARS=${WORDCHARS//[\/]}
+WORDCHARS=${WORDCHARS//[\/]/}
 
 # -----------------
 # Zim configuration
@@ -103,12 +103,12 @@ ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim
 # Download zimfw plugin manager if missing.
 if [[ ! -e ${ZIM_HOME}/zimfw.zsh ]]; then
-  if (( ${+commands[curl]} )); then
+  if ((${+commands[curl]})); then
     curl -fsSL --create-dirs -o ${ZIM_HOME}/zimfw.zsh \
-        https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+      https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
   else
     mkdir -p ${ZIM_HOME} && wget -nv -O ${ZIM_HOME}/zimfw.zsh \
-        https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+      https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
   fi
 fi
 # Install missing modules, and update ${ZIM_HOME}/init.zsh if missing or outdated.
@@ -128,10 +128,10 @@ source ${ZIM_HOME}/init.zsh
 
 zmodload -F zsh/terminfo +p:terminfo
 # Bind ^[[A/^[[B manually so up/down works both before and after zle-line-init
-for key ('^[[A' '^P' ${terminfo[kcuu1]}) bindkey ${key} history-substring-search-up
-for key ('^[[B' '^N' ${terminfo[kcud1]}) bindkey ${key} history-substring-search-down
-for key ('k') bindkey -M vicmd ${key} history-substring-search-up
-for key ('j') bindkey -M vicmd ${key} history-substring-search-down
+for key ('^[[A' '^P' ${terminfo[kcuu1]}); do bindkey ${key} history-substring-search-up; done
+for key ('^[[B' '^N' ${terminfo[kcud1]}); do bindkey ${key} history-substring-search-down; done
+for key ('k'); do bindkey -M vicmd ${key} history-substring-search-up; done
+for key ('j'); do bindkey -M vicmd ${key} history-substring-search-down; done
 unset key
 # }}} End configuration added by Zim install
 
@@ -164,13 +164,7 @@ setopt HIST_SAVE_NO_DUPS
 setopt HIST_REDUCE_BLANKS
 
 # `TIME` COMMAND
-export TIMEFMT='%J   %U  user %S system %P cpu %*E total'$'\n'\
-'avg shared (code):         %X KB'$'\n'\
-'avg unshared (data/stack): %D KB'$'\n'\
-'total (sum):               %K KB'$'\n'\
-'max memory:                %M MB'$'\n'\
-'page faults from disk:     %F'$'\n'\
-'other page faults:         %R'
+export TIMEFMT='%J   %U  user %S system %P cpu %*E total'$'\n''avg shared (code):         %X KB'$'\n''avg unshared (data/stack): %D KB'$'\n''total (sum):               %K KB'$'\n''max memory:                %M MB'$'\n''page faults from disk:     %F'$'\n''other page faults:         %R'
 
 ##############################
 #         ZSH SETUP          #
@@ -207,4 +201,18 @@ export MANWIDTH=120
 export DISABLE_TELEMETRY=1
 
 # sbx (docker sandbox)
+# NOTE: for sbx >= 0.57.0, use `sbx settings set telemetry.disabled true`
 export SBX_NO_TELEMETRY=1
+load_completion sbx completion zsh
+
+# docker
+load_completion docker completion zsh
+
+# sops
+load_completion sops completion zsh
+
+# just
+load_completion just --completions zsh
+
+# gh
+load_completion gh completion -s zsh

@@ -1,0 +1,11 @@
+#compdef
+# vim: ft=zsh:
+
+load_completion() {
+  local cmd="$1"
+  shift
+
+  if command -v "$cmd" &>/dev/null; then
+    source <("$cmd" "$@")
+  fi
+}

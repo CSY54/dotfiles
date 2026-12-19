@@ -4,31 +4,41 @@ cargo-binstall = "latest"
 "cargo:eza" = "latest"
 "cargo:fd-find" = "latest"
 "cargo:zoxide" = "latest"
-"github:BurntSushi/ripgrep" = "latest"
+"cargo:ripgrep" = "latest"
 "cargo:tokei" = "latest"
 go = "latest"
 "go:github.com/junegunn/fzf" = "latest"
-java = "openjdk-25.0.1"
-node = "24.15.0"
-python = "3.14.5"
+java = "openjdk-27.0.1.1"
+node = "26.15.1"
+python = "3.15.3"
 rust = "stable"
 uv = "latest"
 just = "latest"
 yazi = "latest"
+sops = "latest"
+age = "latest"
+github-cli = "latest"
+pnpm = "12"
+claude = "latest"
+
+[tools."cargo:https://codeberg.org/forgejo-contrib/forgejo-cli"]
+version = "branch:main"
+crate = "forgejo-cli"
+bin = "fj"
 
 [settings]
-idiomatic_version_file_enable_tools = []
+idiomatic_version_file_enable_tools = ["go", "pnpm", "python", "rust"]
 python.uv_venv_auto = "source"
-minimum_release_age = "7d"               # only install versions released more than 7 days ago
-not_found_auto_install = false           # why is this default to true?
+minimum_release_age = "7d"                                             # only install versions released more than 7 days ago
+not_found_auto_install = false                                         # why is this default to true?
 experimental = true
 
 [tool_alias.node]
 
 [tool_alias.node.versions]
-neovim = "24.15.0"
+neovim = "26.15.1"
 
 [tool_alias.python]
 
 [tool_alias.python.versions]
-neovim = "3.14.5"
+neovim = "3.15.3"
